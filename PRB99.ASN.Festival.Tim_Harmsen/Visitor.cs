@@ -12,6 +12,8 @@ public class Visitor : IIdentifiable
     
     public string ID { get; set; }
     public string Name { get; set; }
+    public int Cost { get; set; }
+    public int Income { get; set; }
 
     
     private Infrastructure? _currentLocation;
@@ -32,11 +34,13 @@ public class Visitor : IIdentifiable
         CurrentLocation = null;
     }
     
-    public Visitor(string id, string name, int age)
+    public Visitor(string id, string name, int age, int  costs, int income)
     {
         ID = id;
         Name = name;
         Age = age;
+        Cost = costs;
+        Income = income;
     }
 
     // MTR – Overriding
@@ -48,4 +52,5 @@ public class Visitor : IIdentifiable
         return $"{ID} | {Name} | Leeftijd: {Age} | Locatie: {location}";
     }
 
+   
 }

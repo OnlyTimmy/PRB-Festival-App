@@ -2,7 +2,7 @@ using System.Diagnostics.Metrics;
 
 namespace PRB99.ASN.Festival.Tim_Harmsen;
 
-public class Festival
+public class Festival: IProfitable
 {
     private string _name;
 
@@ -27,6 +27,10 @@ public class Festival
         get { return _end; }
         private set { _end = value; }
     }
+    
+    public int Cost { get; set; }
+    public int Income { get; set; }
+    
     // MTR – Polymorphism
     private List<IIdentifiable> _festivalEntities = new();
 
@@ -94,6 +98,25 @@ public class Festival
             infrastructure.Leave(currentVisitor);
             return $"{currentVisitor.Name} heeft {infrastructure.Name} zone verlaten";
         }
+    }
+    
+    public int GetCost(Festival festival)
+    {
+        int totalCost = 0;
+        foreach (var entity in festival.FestivalEntities)
+        {
+            totalCost += entity.Cost;
+        }
+        return totalCost;
+    }
+    public int GetIncome(Festival festival)
+    {
+        int totalIncome = 0;
+        foreach (var entity in festival.FestivalEntities)
+        {
+            totalIncome += entity.Income;
+        }
+        return totalIncome;
     }
 
 }

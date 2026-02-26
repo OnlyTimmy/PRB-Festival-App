@@ -14,7 +14,7 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
             ImportedVisitor();
             MainMenu();
         }
-        private static readonly Festival festival = new Festival("Debug & Dance", new DateTime(2026, 7, 5), new DateTime(2026, 7, 9));
+        static readonly Festival festival = new Festival("Debug & Dance", new DateTime(2026, 7, 5), new DateTime(2026, 7, 9));
         
         // MTR – Constant
         private const string PosFilePath = "/Users/tim/temp/pos.txt"; //Op windows:    c:\temp\pos.txt 
@@ -29,6 +29,9 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
             "21 - Nieuwe bezoeker",
             "22 - Scan ingang",
             "23 - Scan uitgang",
+            separator,
+            "80 - Samenvatting boekhouding",
+            "81 - Kosten infrastructuur",
             "99 - Stop"};
 
         #region MenuHelpers
@@ -107,9 +110,9 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
                 Console.Clear();
                 switch (choice)
                 {
-                    case "10": 
+                    case "10":
                         ShowMenuHeader(choice);
-                       ShowInfrastructureOverview(); 
+                        ShowInfrastructureOverview();
                         break;
                     case "11":
                         ShowMenuHeader(choice);
@@ -140,6 +143,14 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
                         ShowMenuHeader(choice);
                         Scan(false);
                         break;
+                    case "80":
+                        ShowMenuHeader(choice);
+                        ShowAccountancy();
+                        break;
+                    case "81":
+                        ShowMenuHeader(choice);
+                        ShowInfrastructureCost();
+                        break;
                     // Stop
                     case "99":
                         loop = false;
@@ -149,7 +160,7 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
                 }
             }
         }
-        
+
         #region GetInputs
         
         //MTR - Function overloading
@@ -258,6 +269,7 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
             string name = GetValidInput("Naam: \t");
             string location = GetValidInput("Locatie: \t");
             int maxCapacity = GetValidInt("Maximale capaciteit bezoekers (1-9999): \t");
+            
             return (ID, name, location, maxCapacity);
         }
         
@@ -269,7 +281,7 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
             bool firework = stringToBool(GetValidInput("Vuurwerk voorzien (ja=1 / nee=0) :\t", validBool));
             bool LED = stringToBool(GetValidInput("LED wall voorzien (ja=1 / nee=0) :\t", validBool));
             bool quiet = stringToBool(GetValidInput("Stil podium (ja=1 / nee=0) :\t\t", validBool));
-            festival.RegisterFestivalEntity(new Stage(infrastructure.ID, infrastructure.name, infrastructure.location, infrastructure.maxCapacity, firework, LED, quiet));
+            festival.RegisterFestivalEntity(new Stage(infrastructure.ID, infrastructure.name, infrastructure.location, infrastructure.maxCapacity,25000,0, firework, LED, quiet));
             Console.WriteLine("Podium toegevoegd.");
             PressEnter();
         }
@@ -282,7 +294,7 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
                 ["V", "T", "G", "R", "C"]);
             EntertainmentTheme theme = ThemeFromInput(themeInput);
             string sponsor = GetValidInput("Sponsor:\t");
-            festival.RegisterFestivalEntity(new Booth(infrastructure.ID, infrastructure.name, infrastructure.location, infrastructure.maxCapacity, theme, sponsor));
+            festival.RegisterFestivalEntity(new Booth(infrastructure.ID, infrastructure.name, infrastructure.location, infrastructure.maxCapacity,5000, 20000, theme, sponsor));
             Console.WriteLine("Booth toegevoegd.");
             PressEnter();
         }
@@ -303,7 +315,7 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
         {
             var infrastructure = NewInfrastructure();
             if (infrastructure.ID == null) return;
-            festival.RegisterFestivalEntity(new Camping(infrastructure.ID, infrastructure.name, infrastructure.location, infrastructure.maxCapacity));
+            festival.RegisterFestivalEntity(new Camping(infrastructure.ID, infrastructure.name, infrastructure.location, infrastructure.maxCapacity, 2000, 0));
             Console.WriteLine("Camping toegevoegd.");
             PressEnter();
         }
@@ -319,7 +331,7 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
             }
             string name = GetValidInput("Naam: \t");
             int age = GetValidInt("Leeftijd (0-99):", 0, 99);
-            festival.RegisterFestivalEntity(new Visitor(ID, name, age));
+            festival.RegisterFestivalEntity(new Visitor(ID, name, age,10,120));
             Console.WriteLine("Bezoeker toegevoegd.");
             PressEnter();
         }
@@ -390,6 +402,43 @@ namespace PRB99.ASN.Festival.Tim_Harmsen;
             
             Console.WriteLine(festival.Scan(currentInfrastructure, currentVisitor, entry));
 
+            PressEnter();
+        }
+        
+        #endregion
+        
+        #region Finances
+
+        static void ShowAccountancy()
+        {
+            int totalIncome = festival.GetIncome(festival);
+            int totalCost = festival.GetCost(festival);
+
+            int totalProfit = totalIncome - totalCost;
+            
+            string winLoss = (totalProfit < 0) ? "verlies" :  "winst";
+
+            
+            Console.WriteLine($"Totale Opbrengsten\t:\t {totalIncome} euro");
+            Console.WriteLine($"Totale Kosten\t\t:\t {totalCost} euro");
+            Console.WriteLine($"Resultaat \t\t:\t {totalProfit} euro {winLoss}");
+            
+            PressEnter();
+        }
+        
+        static void ShowInfrastructureCost()
+        {
+            if (festival.FestivalEntities.OfType<Infrastructure>().Count() == 0)
+            {
+                Console.WriteLine("Geen infrastructuur aanwezig.");
+                PressEnter();
+                return;
+            }
+            foreach (var infrastructure in festival.FestivalEntities.OfType<Infrastructure>())
+            {
+
+                Console.WriteLine($"{infrastructure.ID} | {infrastructure.Name} | Kosten = {infrastructure.Cost} euro");
+            }
             PressEnter();
         }
         

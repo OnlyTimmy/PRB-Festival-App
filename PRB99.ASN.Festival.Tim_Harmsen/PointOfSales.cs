@@ -45,7 +45,7 @@ public class PointOfSales
             if (!int.TryParse(parts[2].Trim(), out int age))
                 throw new FormatException($"Verkeerd formaat op lijn {i + 1}.");
 
-            visitors.Add(new Visitor(id, name, age));
+            visitors.Add(new Visitor(id, name, age,10,120));
         }
 
         return visitors;

@@ -18,13 +18,14 @@ public class Booth : Infrastructure
         get { return _sponsor; }
         private set { _sponsor = value; }
     }
-    
-    public Booth(string id, string name, string location, int capacity, EntertainmentTheme theme, string sponsor) : base(id, name, location, capacity)
+
+    public Booth(string id, string name, string location, int capacity, int costs, int income, EntertainmentTheme theme,
+        string sponsor) : base(id, name, location, capacity, costs, income)
     {
         Theme = theme;
         Sponsor = sponsor;
-    }    
-    
+    }
+
     // MTR – Overriding
     public override string ToString()
     {

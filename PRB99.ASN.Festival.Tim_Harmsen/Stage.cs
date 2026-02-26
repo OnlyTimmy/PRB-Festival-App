@@ -25,13 +25,17 @@ public class Stage : Infrastructure // MTR – Inheritance
         get { return _isSilentStage; }
         private set { _isSilentStage = value; }
     }
-    public Stage(string id, string name, string location, int capacity, bool hasFireWork, bool hasLEDwall, bool isSilentStage) : base(id, name, location, capacity)
+    
+    
+
+    public Stage(string id, string name, string location, int capacity, int costs, int income, bool hasFireWork,
+        bool hasLEDwall, bool isSilentStage) : base(id, name, location, capacity, costs, income)
     {
         HasFireWork = hasFireWork;
         HasLEDwall = hasLEDwall;
         IsSilentStage = isSilentStage;
-    }    
-    
+    }
+
     // MTR – Overriding
     public override string ToString()
     {

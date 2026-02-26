@@ -43,13 +43,18 @@ public class Infrastructure : IIdentifiable
     
     public string ID { get; set; }
     public string Name { get; set; }
+    
+    public int Cost { get; set; }
+    public int Income { get; set; }
 
-    public Infrastructure(string id, string name, string location, int capacity)
+    public Infrastructure(string id, string name, string location, int capacity, int cost, int income)
     {
         ID = id;
         Name = name;
         Location = location;
         Capacity = capacity;
+        Cost = cost;
+        Income = income;
         
         CurrentVisitors = new List<Visitor>();
     }
